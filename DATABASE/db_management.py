@@ -25,6 +25,7 @@ c.execute('''CREATE TABLE IF NOT EXISTS managers(
 #c.execute("INSERT INTO managers VALUES (1001,'SURESHH','134234324','ndjendjen24')")
 
 
+
 #EMPLOYEE TABLE
 c.execute('''CREATE TABLE IF NOT EXISTS employees(
           employee_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,7 +34,7 @@ c.execute('''CREATE TABLE IF NOT EXISTS employees(
           employee_password VARCHAR
           )''')
 
-#c.execute("INSERT INTO employees VALUES (10001,'SURESH','134234323','ndjendjen23')")
+#c.execute("INSERT INTO employees VALUES (10001,'SURESH','134234323','ndjendjen24')")
 
 #ADMIN TABLE
 c.execute('''CREATE TABLE IF NOT EXISTS admins(
@@ -91,7 +92,7 @@ c.execute("INSERT INTO product_subcategory VALUES (13,3,'BEDDING & BATH')")
 #Products_Table
 
 c.execute('''CREATE TABLE IF NOT EXISTS products(
-          product_id INTEGER PRIMARY KEY,
+          product_id INTEGER AUTO INCREMENT PRIMARY KEY,
           subcategory_id INTEGER,
           product_name TEXT,
           qnt INTEGER,
@@ -249,11 +250,12 @@ for row in c.fetchall():
 
 """
 c.execute('''CREATE TABLE IF NOT EXISTS orders(
+         order_id INTEGER PRIMARY KEY AUTOINCREMENT,
          cust_id INTEGER,
          cust_name TEXT,
          cust_phno TEXT,
          cust_address TEXT,
-         product_name INTEGER,
+         product_name INTEGER,      
          product_price REAL,
          product_description TEXT,
          product_qnt INTEGER,
@@ -261,6 +263,7 @@ c.execute('''CREATE TABLE IF NOT EXISTS orders(
          )'''
         )
 """
+
 """
 c.execute('''CREATE TABLE IF NOT EXISTS cust_addresses(
              cust_id INTEGER,
@@ -268,8 +271,15 @@ c.execute('''CREATE TABLE IF NOT EXISTS cust_addresses(
              cust_addresses TEXT
              )'''
           )
-"""
+          
+          """
 
+c.execute("""CREATE TABLE IF NOT EXISTS order_assignment(
+             order_id INTEGER PRIMARY KEY,
+             assigned_by INTEGER,
+             assigned_to INTEGER,
+             status TEXT DEFAULT 'ORDER PLACED'
+          )""")
 
 conn.commit()
 conn.close()

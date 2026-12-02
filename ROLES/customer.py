@@ -13,7 +13,7 @@ def customer_portal(cus_details):
         elif choice == 2:
             cust_shopping(cus_details)
         elif choice == 3:
-            cust_o_history()
+            cust_o_history(cus_details)
         elif choice == 4:
             return
         else:
@@ -27,8 +27,9 @@ def cust_profile(cus_details):
     print("YOUR PHONE NUMBER:", cus_details[2])
     print("YOUR PASSWORD:", '*'*len(cus_details[3]))
 
+
     while True:
-        print("1.TO CHANGE YOUR USER NAME\n2.TO CHANGE YOUR PHONE NUMBER\n3.TO CHANGE YOUR PASSWORD\n4.TO GO BACK")
+        print("1.TO CHANGE YOUR USER NAME\n2.TO CHANGE YOUR PHONE NUMBER\n3.TO CHANGE YOUR PASSWORD\n4.TO CHANGE YOUR ADDRESS\n5.TO GO BACK")
         choice = int(input("Enter your choice: "))
 
         if choice == 1:
@@ -54,15 +55,18 @@ def cust_profile(cus_details):
                     print("PASSWORD INCORRECT TRY AGAIN")
                     break
         elif choice == 4:
+            ch_cust_address(cus_details[0])
+            print("ADDRESS CHANGED SUCCESSFULLY")
+        elif choice == 5:
             return
         else:
-            print("Invalid choice")
+            print("INVALID CHOICE")
 
 
 
 def cust_shopping(cus_details):
     while True:
-        print("1.TO VIEW PRODUCTS\n2.TO VIEW YOUR CART\n3.TO VIEW YOUR ORDERS\n4.TO GO BACK")
+        print("1.TO VIEW PRODUCTS\n2.TO VIEW YOUR CART\n3.TO GO BACK")
         cust_choice = int(input("ENTER YOUR CHOICE: "))
         if cust_choice == 1:
             while True:
@@ -112,13 +116,32 @@ def cust_shopping(cus_details):
                     print("INVALID CHOICE")
 
         elif cust_choice == 3:
-            order_view(cus_details)
-        elif cust_choice == 4:
             return
         else:
             print("INVALID CHOICE")
 
 
 
-def cust_o_history():
-    pass
+def cust_o_history(cus_details):
+    print("#                    YOUR ORDERS                          ")
+    orders=o_history(cus_details[0])
+    l_orders = (len(orders) - 1)
+    while l_orders > 0:
+        if orders[l_orders][9]=="IN-TRANSIT":
+            d_partner=delivery_partner(orders[l_orders][0])
+            print("YOUR DELIVERY PARTNER NAME: ",d_partner[0])
+            print("YOUR DELIVERY PARTNER PH-NO: ",d_partner[1])
+
+
+        print("ORDER ID: ",orders[l_orders][0])
+        print("CUSTOMER ID: ",orders[l_orders][1])
+        print("CUSTOMER NAME: ",orders[l_orders][2])
+        print("CUSTOMER PH-NO: ",orders[l_orders][3])
+        print("CUSTOMER ADDRESS: ",orders[l_orders][4])
+        print("PRODUCT NAME: ",orders[l_orders][5])
+        print("PRODUCT PRICE: ",orders[l_orders][6])
+        print("PRODUCT DESCRIPTION: ",orders[l_orders][7])
+        print("PRODUCT QUANTITY: ",orders[l_orders][8])
+        print("PRODUCT STATUS: ",orders[l_orders][9])
+        print(" ")
+        l_orders = l_orders - 1

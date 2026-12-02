@@ -13,9 +13,9 @@ def manager_portal(man_details):
         if m_choice == "1":
             man_profile(man_details)
         elif m_choice == "2":
-            pass
+            product_management()
         elif m_choice == "3":
-            pass
+            delivery_management(man_details[0])
         elif m_choice == "4":
             return
 
@@ -58,3 +58,62 @@ def man_profile(man_details):
             return
         else:
             print("Invalid choice")
+
+
+
+def product_management():
+    while True:
+        print("1.TO MANAGE ELECTRONICS\n2.TO MANAGE FASHION\n3.TO MANAGE KITCHEN/HOME APPLIANCES\n4.TO GO BACK")
+        cat_choice = int(input("ENTER YOUR CHOICE: "))
+        if cat_choice == 1:
+            electronics_management()
+        elif cat_choice == 2:
+            fashion_management()
+        elif cat_choice == 3:
+            kitchen_management()
+        elif cat_choice == 4:
+            break
+        else:
+            print("INVALID CHOICE")
+
+
+def delivery_management(man_id):
+    print(" ")
+    print(" WELCOME TO DELIVERY MANAGEMENT ")
+    while True:
+        print("1. TYPE '1' TO ASSIGN THE DELIVERY")
+        print("2. TYPE '2' TO SEE THE ORDER STATUS")
+        print("3. TYPE '3' TO GO BACK ")
+        m_choice = input("ENTER YOUR CHOICE: ")
+
+        if m_choice == "1":
+            print("#                           ORDERS TO BE ASSIGNED                             #")
+            orders = orders_view()
+            if orders:
+                for i in orders:
+                    print("ORDER ID: ", i[0])
+                    print("CUSTOMER ID: ", i[1])
+                    print("CUSTOMER NAME: ", i[2])
+                    print("CUSTOMER PH-NO: ", i[3])
+                    print("CUSTOMER ADDRESS: ", i[4])
+                    print("PRODUCT NAME: ", i[5])
+                    print('PRODUCT PRICE: ', i[6])
+                    print("PRODUCT DESCRIPTION: ", i[7])
+                    print("PRODUCT QUANTITY: ", i[8])
+                    print("PRODUCT STATUS: ", i[9])
+                    print(" ")
+
+                    assign_id = input('ENTER THE ID TO ASSIGN THE ORDER: ')
+                    order_assignment(assign_id, man_id)
+            else:
+                print("NO ORDERS FOUND")
+
+        elif m_choice == "2":
+            o_status=order_status(man_id)
+            for i in o_status:
+                print(i)
+        elif m_choice == "3":
+            break
+        else:
+            print("INVALID CHOICE")
+
